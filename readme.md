@@ -9,9 +9,9 @@ Real-time governance and quality validation for AI-generated tests. Works with G
 - 🤖 **AI Origin Detection**: Identifies Copilot, Claude, ChatGPT suggestions
 - 📊 **Trust Scoring**: Dynamic trust scores that learn from test execution
 - 🔧 **Quick Fixes**: One-click remediation for common issues
-- 🏃 **Test Execution**: Run tests with pre-execution governance checks
 
 ### Phase 2 (Coming Soon)
+- 🏃 **Test Execution**: Run tests with pre-execution governance checks
 - 🗺️ **Pattern Library**: Access learned patterns from explorations
 - 🌐 **Visual Explorer**: Browser automation and recording
 - 🚀 **Journey Builder**: Visual test flow creation
