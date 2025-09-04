@@ -1,0 +1,32 @@
+{
+  "flaky_patterns": [
+    {
+      "name": "hardcoded_wait",
+      "pattern": "waitForTimeout\\(\\d+\\)",
+      "severity": "high",
+      "description": "Hardcoded wait causes flakiness"
+    },
+    {
+      "name": "nth_child_selector",
+      "pattern": "nth-child\\(\\d+\\)",
+      "severity": "medium",
+      "description": "Brittle positional selector"
+    },
+    {
+      "name": "no_wait_after_action",
+      "pattern": "\\.click\\(\\)[;\\s]*\\n\\s*(?:page\\.locator|expect)",
+      "severity": "medium",
+      "description": "No wait after action"
+    }
+  ],
+  "governance_rules": {
+    "no_hardcoded_credentials": {
+      "severity": "critical",
+      "auto_fix": true
+    },
+    "has_assertions": {
+      "severity": "critical",
+      "auto_fix": false
+    }
+  }
+}

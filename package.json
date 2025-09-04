@@ -1,0 +1,105 @@
+{
+  "name": "qa-brain-vscode",
+  "displayName": "QA Brain - AI Test Governance",
+  "description": "Real-time governance and quality validation for AI-generated tests",
+  "version": "1.0.0",
+  "publisher": "qa-brain",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neej1979/qa-brain-vscode"
+},
+  "categories": [
+    "Testing",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "testing",
+    "qa",
+    "playwright",
+    "governance",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "workspaceContains:**/*.spec.ts",
+    "workspaceContains:**/*.spec.js"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "QA Brain",
+      "properties": {
+        "qabrain.enableGovernance": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time test governance"
+        },
+        "qabrain.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python executable"
+        },
+        "qabrain.serverPort": {
+          "type": "number",
+          "default": 5728,
+          "description": "Port for governance server"
+        },
+        "qabrain.fallbackMode": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "disabled"
+          ],
+          "default": "basic",
+          "description": "Behavior when Python server unavailable"
+        },
+        "qabrain.trustTracking": {
+          "type": "boolean",
+          "default": true,
+          "description": "Track trust scores for AI sources"
+        },
+        "qabrain.autoInstall": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically install server on first use"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "qabrain.validateTest",
+        "title": "QA Brain: Validate Current Test"
+      },
+      {
+        "command": "qabrain.showTrustScores",
+        "title": "QA Brain: Show Trust Scores"
+      },
+      {
+        "command": "qabrain.installServer",
+        "title": "QA Brain: Install/Update Server"
+      },
+      {
+        "command": "qabrain.runTest",
+        "title": "QA Brain: Run Test with Governance"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.124",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
